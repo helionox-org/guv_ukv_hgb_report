@@ -720,6 +720,7 @@ def execute(filters=None):
         fs.compute_growth_view_data(data, period_list)
 
     if filters.get("selected_view") == "Margin":
-        fs.compute_margin_view_data(data, period_list, filters.accumulated_values)
+        base_row = total_income[0] if total_income and isinstance(total_income[0], dict) else None
+        fs.compute_margin_view_data(data, period_list, base_row)
 
     return columns, data, None, chart, report_summary, primitive_summary
