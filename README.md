@@ -41,7 +41,11 @@ docker compose -p your-docker-project-name exec backend bench --site your.sitena
 
 ## Versioning & Branches
 
-Before every ERPNext upgrade, archive the previous production baseline (`origin/main`) in a dedicated version branch matching the ERPNext release line (for example `erp-v16.25.0`). Keep the current production-ready target version on `main` (currently ERPNext `v16.61.0+`) so `apps-version-16.json` in `helionox-org/erp-next` continues to track `main` cleanly.
+- **Current baseline (`main`, verified `2026-12-01`):** ERPNext `v16.61.0` / Frappe `v16.61.0` (includes the `compute_margin_view_data(..., base_row)` fix for Margin view).
+- **Previous archived baseline (`erp-v16.25.0`):** ERPNext `v16.25.0` / Frappe `v16.24.1` (`df4d230`).
+- **Full stack inventory (all 18 apps, SHAs, and upgrade watchlist):** See `STACK_BASELINE.md` in `helionox-org/erp-next`.
+
+Before every ERPNext upgrade, archive the previous production baseline (`origin/main`) in a dedicated version branch matching the ERPNext release line (for example `erp-v16.61.0` before the next upgrade). Keep the current production-ready target version on `main` so `apps-version-16.json` in `helionox-org/erp-next` continues to track `main` cleanly.
 
 ---
 
